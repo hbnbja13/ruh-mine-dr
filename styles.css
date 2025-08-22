@@ -1,0 +1,281 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100vh;
+    width: 100vw;
+    font-family: Arial, sans-serif;
+    background-color: #1e1e1e;
+    overflow-x: hidden;
+    color: #d4d4d4;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2vh;
+}
+
+.container {
+    background-color: #252526;
+    padding: 2vh 2vw;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    width: 95vw;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2vh;
+}
+
+h1 {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    margin-bottom: 2vh;
+    color: #569cd6;
+}
+
+.input-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1vw;
+    align-items: center;
+    margin-bottom: 2vh;
+}
+
+.input-group > * {
+    margin: 0.5vh 0;
+}
+
+input {
+    padding: 1vh 1vw;
+    border: 1px solid #569cd6;
+    border-radius: 4px;
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+}
+
+input[type="text"] {
+    flex: 1;
+    min-width: 150px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #9cdcfe;
+    box-shadow: 0 0 0 2px rgba(156, 220, 254, 0.2);
+}
+
+button {
+    background-color: #569cd6;
+    color: #1e1e1e;
+    border: none;
+    padding: 1vh 2vw;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+button.delete {
+    background-color: transparent;
+    color: #d16969;
+    border: 1px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.add-reminder {
+    margin-bottom: 2vh;
+}
+
+#reminders-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 1vw;
+}
+
+.reminder-row {
+    display: flex;
+    align-items: center;
+    gap: 2vw;
+    padding: 1.5vh 1vw;
+    border-bottom: 1px solid #3e3e3e;
+    overflow-x: auto;
+    min-width: min-content;
+    scrollbar-width: thin;
+    scrollbar-color: #569cd6 #1e1e1e;
+}
+
+.reminder-row::-webkit-scrollbar {
+    height: 8px;
+}
+
+.reminder-row::-webkit-scrollbar-track {
+    background: #1e1e1e;
+    border-radius: 4px;
+}
+
+.reminder-row::-webkit-scrollbar-thumb {
+    background: #569cd6;
+    border-radius: 4px;
+}
+
+.reminder-row::-webkit-scrollbar-thumb:hover {
+    background: #9cdcfe;
+}
+
+.timer {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    min-width: clamp(100px, 15vw, 150px);
+    white-space: nowrap;
+    color: #6a9955;
+}
+
+.status {
+    color: #d4d4d4;
+    flex: 1;
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    white-space: nowrap;
+    min-width: 200px;
+}
+
+.clock-container {
+    text-align: center;
+}
+
+.clock {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background-color: #1e1e1e;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.clock-face {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: 50% 100%;
+    border-radius: 5px;
+}
+
+.hour-hand {
+    width: 6px;
+    height: 25%;
+    background-color: #00cc00;
+    transform: translateX(-50%);
+}
+
+.minute-hand {
+    width: 4px;
+    height: 35%;
+    background-color: #6aa84f;
+    transform: translateX(-50%);
+}
+
+.second-hand {
+    width: 2px;
+    height: 40%;
+    background-color: #009900;
+    transform: translateX(-50%);
+}
+
+.center-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #00ff00;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.hour-marks {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.hour-mark {
+    position: absolute;
+    width: 4px;
+    height: 15px;
+    background-color: #00ff00;
+    left: 50%;
+    transform-origin: 50% 150px;
+}
+
+#timezone-select {
+    background-color: #333;
+    color: #999999;
+    border: 1px solid #999999;
+    padding: 5px;
+    margin-bottom: 10px;
+}
+
+#digital-time {
+    font-size: 18px;
+    margin-top: 10px;
+    color: #38761d;
+    text-align: center;
+}
+
+#digital-time div:first-child {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+
+.connecting-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: rgba(0, 255, 0, 0.3);
+    transform-origin: center;
+}
+
+.connecting-lines {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+@media (max-width: 600px) {
+    .input-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .input-group > * {
+        width: 100%;
+    }
+
+    .reminder-row {
+        padding-bottom: 2vh;
+    }
+
+    .timer, .status {
+        min-width: auto;
+    }
+}

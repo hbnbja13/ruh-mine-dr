@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kalipi - Reminder and Analog Clock</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.33/moment-timezone-with-data.min.js"></script>
+</head>
+<body>
+    <div class="container">        
+        <div class="add-reminder">
+            <div class="input-group">
+                <input type="text" id="time-input" placeholder="Type here... -- reminder length">
+                <input type="text" id="reminder-name" placeholder="Type here... -- reminder info">
+                <button onclick="addReminder()">Add Reminder</button>
+            </div>
+        </div>
+        
+        <div id="reminders-list"></div>
+    </div>
+
+    <div class="clock-container">
+        <select id="timezone-select"></select>
+        <div class="clock">
+            <div class="clock-face">
+                <div class="hour-marks"></div>
+                <div class="connecting-lines"></div>
+                <div class="hand hour-hand"></div>
+                <div class="hand minute-hand"></div>
+                <div class="hand second-hand"></div>
+                <div class="center-dot"></div>
+            </div>
+        </div>
+        <div id="digital-time"></div>
+    </div>
+
+    <script src="reminders.js"></script>
+    <script src="clock.js"></script>
+</body>
+</html>
